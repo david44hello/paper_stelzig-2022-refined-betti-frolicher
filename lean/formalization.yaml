@@ -12,9 +12,11 @@ project:
     theorems (Malcev lattice existence, Nomizu and Console-Fino/Rollenske invariant-cohomology
     comparisons, Haar averaging, Stelzig's universal-ring basis reduction, LUV2023's 8D
     classification, and compact SKT integration, all outside the Lean development) to deduce
-    compact-complex-manifold resolutions of Stelzig's refined Betti problem in even dimensions,
-    the 3-fold universal-ring and Chern-Hirzebruch-Riemann-Roch conjecture, and the maximal
-    Frolicher non-degeneracy ceiling r(n) = n - 1 in odd dimensions and dimensions up to six.
+    compact-complex-manifold resolutions of Stelzig's refined Betti problem in even complex
+    dimensions n >= 4, the 3-fold universal-ring and Chern-Hirzebruch-Riemann-Roch conjecture,
+    and the maximal Frolicher non-degeneracy ceiling r(n) = n - 1 for odd complex dimensions
+    n >= 3 and for 3 <= n <= 6 (while the compared Lean theorems establish strictly the
+    algebraic DGA and Fourier-mode results below, not those external geometric deductions).
     The standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 295 lines, pure
     term-mode, zero external hypotheses) compares six flagship 100%-unconditional theorems
     proved in lean/StelzigBetti/ and lean/RegistrySolution.lean from Lean's three standard
@@ -41,8 +43,10 @@ project:
     d_{2k+2}^{0,2k+1} != 0 and d_{2k+2}^{0,2k+2} != 0 simultaneously;
     (4) Theorem 4 (thm_4_low_dim_nilmanifolds): the explicit Gaussian-integer nilpotent complex
     Lie exterior DGAs Y_4 (n = 4, 4-step), P_5 (n = 5, 3-step), and P_6 (n = 6, 3-step) are
-    integrable with Frolicher nonvanishing d_{n-1}^{0,n-1} != 0, witnessed on P_5 and P_6 by
-    explicit Pure-Stokes dual certificates (beta, psi) (Appendix A);
+    integrable with explicit Frolicher nonvanishing d_3^{0,3} != 0 on Y_4 (landing in bidegree
+    (3,1)), d_4^{0,4} != 0 on P_5 (landing in (4,1)), and d_5^{0,5} != 0 on P_6 (landing in
+    (5,1)), witnessed on P_5 and P_6 by explicit Pure-Stokes dual certificates (beta, psi)
+    (Appendix A);
     (5) Theorem 5 (thm_5_all_r_edge_bounds): uniform all-page Frolicher edge nonvanishing
     d_r^{0,r-1} != 0 via integrable complex Lie exterior DGAs S_{n(r)} (dimension 2r - 1 for
     even r >= 2, 2r + 1 for odd r >= 3, indexed by k = r - 2 : Nat) and 2-step Gaussian-integer
@@ -306,8 +310,10 @@ alignment:
     note: Unconditional proof in RegistrySolution.lean from Lean's three standard axioms alone.
   - source: >-
       Theorem 4: Explicit Gaussian-integer nilpotent complex Lie exterior DGAs Y_4 (n = 4,
-      4-step), P_5 (n = 5, 3-step), and P_6 (n = 6, 3-step) are integrable with Frolicher
-      nonvanishing d_{n-1}^{0,n-1} != 0 and Pure-Stokes dual certificates on P_5, P_6
+      4-step), P_5 (n = 5, 3-step), and P_6 (n = 6, 3-step) are integrable with explicit
+      Frolicher nonvanishing d_3^{0,3} != 0 on Y_4 (landing in (3,1)), d_4^{0,4} != 0 on P_5
+      (landing in (4,1)), and d_5^{0,5} != 0 on P_6 (landing in (5,1)), plus Pure-Stokes dual
+      certificates on P_5 and P_6
     lean: StelzigBettiRegistry.thm_4_low_dim_nilmanifolds
     module: RegistryChallenge
     status: proved
