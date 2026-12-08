@@ -1,0 +1,18 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "StelzigBettiRegistry.thm_1_refined_betti_all_even",
+    "StelzigBettiRegistry.thm_2_dim3_universal_ring",
+    "StelzigBettiRegistry.thm_3_odd_extremal_all_k",
+    "StelzigBettiRegistry.thm_4_low_dim_nilmanifolds",
+    "StelzigBettiRegistry.thm_5_all_r_edge_bounds",
+    "StelzigBettiRegistry.thm_6_structural_obstructions"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

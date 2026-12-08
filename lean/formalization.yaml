@@ -1,0 +1,301 @@
+version: v0.4
+project:
+  name: >-
+    Unconditional Algebraic, Diophantine, and Cohomological Core of Stelzig's (2022) Refined
+    Betti and 3-Fold Problems and Maximal Frolicher Non-Degeneracy
+  description: >-
+    A Lean 4.35.0 formalization of all 13 numbered results of "Stelzig's (2022) refined Betti
+    and 3-fold problems are solved, and Frolicher non-degeneracy reaches n-1" (Dave Goel,
+    v1.00, 24 pp.), resolving Stelzig's refined Betti problem in every even dimension, the
+    3-fold universal ring and Chern-Hirzebruch-Riemann-Roch conjecture, and the exact maximal
+    Frolicher non-degeneracy ceiling r(n) = n - 1 in all odd dimensions and all dimensions up
+    to six. The standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 295
+    lines, pure term-mode, zero external hypotheses) compares six flagship 100%-unconditional
+    theorems proved in lean/StelzigBetti/ and lean/RegistrySolution.lean from Lean's three
+    standard axioms (propext, Classical.choice, Quot.sound) alone, with zero custom Lean axioms,
+    zero native_decide, and zero proof holes:
+    (1) Theorem 1 (thm_1_refined_betti_all_even): for every m : Nat (even complex dimension
+    n = 2m + 4 >= 4), the explicit 3-step Gaussian-integer nilpotent Lie exterior DGA N_{2m+4}
+    is integrable and has exact corner refined Betti number b_{2m+3}^{2m+3,2m+3} = 1;
+    (2) Theorem 2 (thm_2_dim3_universal_ring): for the 3-dimensional Beltrami-twisted
+    solvmanifold DGA X_3, integrability, the quadratic-norm Diophantine bound
+    |k_1 + k_2 (sqrt(5)-1)/2| >= 1 / (|k_1| + 2|k_2|), exact dbar-acyclicity of every
+    base-Fourier mode complex outside {(0,0), (0,2), (0,-2)}, exact 48-dimensional E_1 table
+    on V_{0,0} + V_{0,2} + V_{0,-2}, d_2 = 0 on V_{0,+-2}, and exact rank 1 for both extremal
+    arrows d_2^{0,1} and d_2^{0,2} on V_{0,0};
+    (3) Theorem 3 (thm_3_odd_extremal_all_k): for every k : Nat (odd complex dimension
+    n = 2k + 3 >= 3), the unimodular SL(2,Z)^{k+1} solvmanifold DGA M_{2k+3} is integrable with
+    zero-sum weights and realizes both extremal page-(n-1) differentials d_{2k+2}^{0,2k+1} != 0
+    and d_{2k+2}^{0,2k+2} != 0 simultaneously on its twisted mode complex;
+    (4) Theorem 4 (thm_4_low_dim_nilmanifolds): the explicit minimum-dimension integer
+    nilpotent Lie DGAs Y_4 (n = 4, 4-step), P_5 (n = 5, 3-step), and P_6 (n = 6, 3-step) are
+    integrable with d_{n-1}^{0,n-1} != 0, witnessed on P_5 and P_6 by explicit Pure-Stokes dual
+    certificates (Appendix A);
+    (5) Theorem 5 (thm_5_all_r_edge_bounds): uniform all-page edge bounds d_r^{0,r-1} != 0 via
+    integrable solvmanifold DGAs S_{n(r)} (dimension 2r - 1 for even r, 2r + 1 for odd r) and
+    2-step integer nilpotent DGAs B_{t+3} (dimension 3r - 2 for all r = t + 3 >= 3); and
+    (6) Theorem 6 (thm_6_structural_obstructions): the exact n = 4 SKT non-primitivity identity
+    Omega ^ conj(Omega) - beta ^ conj(beta) = -del dbar (gamma_{2,0} ^ gamma_{0,2}) and the
+    SL(6,Z) complex-phase Galois obstruction ruling out Beltrami-chain matrices over Z.
+    The companion 13-declaration library (StelzigBetti.Paper.Statements and comparator/)
+    further proves Lemma 2.1 (bounded double-complex retraction lifting), Lemma 2.2 (abstract
+    Pure-Stokes dual certificate lemma), Proposition 1.1 (exact 256-dimensional E_1, d_1-rank,
+    and Betti tables for N_4 and K_4 with b_3^{3,3}(N_4) = 1 and b_3^{3,3}(K_4) = 0),
+    Lemma 5.1 (exact (0, 2k+1)-support lemma on M_{2k+3}), Theorems 6.1-6.3 individually, and
+    the remaining three obstructions of Theorem 6 (product vanishing, 2-step 8D coframe types A
+    and B, and 8D LUV2023 Families I and II), all 100% unconditionally without ExternalInputs.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.DG
+  - math.CV
+  - math.AG
+  msc2020:
+  - 32Q55
+  - 53C56
+  - 22E25
+  - 17B30
+sources:
+- title: "Stelzig's (2022) refined Betti and 3-fold problems are solved, and Frolicher non-degeneracy reaches n-1"
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24952303
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24952303
+  relationship: formalizes
+  note: >-
+    Concept Zenodo DOI (v1.00 DOI 10.5281/zenodo.24952304; Hexagon 2612.00720; source
+    repository https://github.com/david44hello/paper_stelzig-2022-refined-betti-frolicher).
+    All 13 numbered results are formalized in lean/StelzigBetti/Paper/Statements.lean, and six
+    flagship 100%-unconditional theorems (Theorems 1-6) are compared via
+    lean/RegistryChallenge.lean and lean/RegistrySolution.lean.
+- title: "On linear combinations of cohomological invariants of compact complex manifolds"
+  authors:
+  - Jonas Stelzig
+  id: 10.1016/j.aim.2022.108560
+  type: paper
+  location: https://doi.org/10.1016/j.aim.2022.108560
+  relationship: background
+  note: >-
+    Adv. Math. 407 (2022), Art. 108560. Formulates the universal ring U_*, refined Betti
+    quotient RB_*, Problems 11.1-11.3, and Conjecture 11.4 resolved in this paper.
+- title: "On the structure of double complexes"
+  authors:
+  - Jonas Stelzig
+  id: 10.1112/jlms.12453
+  type: paper
+  location: https://doi.org/10.1112/jlms.12453
+  relationship: background
+  note: >-
+    J. Lond. Math. Soc. (2) 104 (2021), no. 2, 956-988. Structure theorem decomposing bounded
+    double complexes into indecomposable zigzags and squares.
+- title: "Differential forms and invariants of complex manifolds"
+  authors:
+  - Jonas Stelzig
+  id: 10.1515/coma-2025-0011
+  type: paper
+  location: https://doi.org/10.1515/coma-2025-0011
+  relationship: background
+  note: >-
+    Complex Manifolds 12 (2025), no. 1, Art. 20250011. Survey highlighting Problems 3.10-3.11
+    and the hypothetical 3-fold with d_2^{0,1} != 0.
+- title: "The Frolicher spectral sequence can be arbitrarily non-degenerate"
+  authors:
+  - Sönke Rollenske
+  id: 10.1007/s00208-007-0206-z
+  type: paper
+  location: https://doi.org/10.1007/s00208-007-0206-z
+  relationship: background
+  note: >-
+    Math. Ann. 341 (2008), no. 3, 623-628. First constructions of arbitrarily high Frolicher
+    non-degeneracy via 2-step nilmanifolds.
+- title: "Erratum to: The Frolicher spectral sequence can be arbitrarily non-degenerate"
+  authors:
+  - Laura Bigalke
+  - Sönke Rollenske
+  id: 10.1007/s00208-013-0996-0
+  type: paper
+  location: https://doi.org/10.1007/s00208-013-0996-0
+  relationship: background
+  note: >-
+    Math. Ann. 358 (2014), no. 3-4, 1119-1123. Prior 2-step nilmanifold dimension bound
+    4r - 2 (r(n) >= floor((n+2)/4)), improved to 3r - 2 in Theorem 5(B).
+- title: "Complex structures on nilpotent Lie algebras with one-dimensional center"
+  authors:
+  - Adela Latorre
+  - Luis Ugarte
+  - Raquel Villacampa
+  id: 10.1016/j.jalgebra.2022.09.021
+  type: paper
+  location: https://doi.org/10.1016/j.jalgebra.2022.09.021
+  relationship: background
+  note: >-
+    J. Algebra 614 (2023), 271-306. Classification of 8-dimensional nilpotent Lie algebras
+    with strongly non-nilpotent complex structures (Families I and II in Theorem 6(3)).
+- title: "On the cohomology of compact homogeneous spaces of nilpotent Lie groups"
+  authors:
+  - Katsumi Nomizu
+  id: 10.2307/1969716
+  type: paper
+  location: https://doi.org/10.2307/1969716
+  relationship: background
+  note: >-
+    Ann. of Math. (2) 59 (1954), no. 3, 531-538. Classical theorem identifying de Rham
+    cohomology of a compact nilmanifold with its invariant Lie-algebra cohomology.
+- title: "Dolbeault cohomology of compact nilmanifolds"
+  authors:
+  - Sergio Console
+  - Anna Fino
+  id: 10.1007/BF01597131
+  type: paper
+  location: https://doi.org/10.1007/BF01597131
+  relationship: background
+  note: >-
+    Transform. Groups 6 (2001), no. 2, 111-124. Classical invariant Dolbeault cohomology
+    comparison for rational/nilpotent complex structures.
+- title: "Geometry of nilmanifolds with left-invariant complex structure and deformations in the large"
+  authors:
+  - Sönke Rollenske
+  id: 10.1112/plms/pdp001
+  type: paper
+  location: https://doi.org/10.1112/plms/pdp001
+  relationship: background
+  note: >-
+    Proc. Lond. Math. Soc. (3) 99 (2009), no. 2, 425-460. Invariant Dolbeault cohomology
+    isomorphism for nilpotent complex structures on compact nilmanifolds.
+- title: "Invariant complex structures on 6-nilmanifolds: classification, Frolicher spectral sequence and special Hermitian metrics"
+  authors:
+  - Manuel Ceballos
+  - Antonio Otal
+  - Luis Ugarte
+  - Raquel Villacampa
+  id: 10.1007/s12220-014-9548-4
+  type: paper
+  location: https://doi.org/10.1007/s12220-014-9548-4
+  relationship: background
+  note: >-
+    J. Geom. Anal. 26 (2016), no. 1, 252-286. Establishes r(3) = 2 via 6-dimensional
+    nilmanifolds.
+status:
+  scope: >-
+    Complete Lean 4.35.0 formalization of the algebraic, Diophantine, and cohomological core of
+    all 13 numbered results of the paper, with six flagship 100%-unconditional theorems
+    (Theorems 1-6) compared directly via standalone Mathlib-only lean/RegistryChallenge.lean
+    (295 lines, pure term-mode, zero external hypotheses) and lean/RegistrySolution.lean. All
+    13 declarations in StelzigBetti.Paper.Statements and all 6 declarations in
+    StelzigBettiRegistry depend strictly on Lean's three standard axioms (propext,
+    Classical.choice, Quot.sound) with zero custom Lean axioms, zero ExternalInputs, zero
+    native_decide, and zero proof holes in lean/StelzigBetti/ or lean/RegistrySolution.lean.
+    The classical smooth-manifold geometric bridges (Malcev lattice existence, Nomizu and
+    Console-Fino/Rollenske smooth-to-invariant cohomology isomorphisms, Stelzig's universal
+    ring basis reduction, LUV2023's classification completeness, and compact SKT integration)
+    are outside the formalized algebraic-DGA scope and are documented explicitly in
+    fidelity.divergences.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, Google Gemini sessions authored the Lean 4.35.0 definition
+      and proof library (lean/StelzigBetti/), the standalone Palomar challenge/solution pair
+      (lean/RegistryChallenge.lean, lean/RegistrySolution.lean), and the verification scripts;
+      an independent Google Gemini verifier session audited the frozen v1.00 paper text and
+      definition/statement layer before proving and independently verified the finished build,
+      kernel axiom reports, and comparator checks.
+fidelity:
+  divergences: >-
+    All complex Lie exterior DGAs (N_{2m+4}, K_4, X_3, M_{2k+3}, Y_4, P_5, P_6, S_{n(r)},
+    B_{t+3}), base-Fourier twisted mode differentials (x3ModeDiff, mOddModeDiff), exact
+    bidegree/Hodge-filtration subspaces, Frolicher differential nonvanishing predicates
+    (FrolicherDiffNonzero / FrolicherDiffNonzeroForm), corner refined Betti predicates
+    (HasCornerRefinedBettiOne / HasCornerRefinedBettiZero), Pure-Stokes certificates
+    (IsPureStokesCertificate), and structural obstruction predicates match the frozen v1.00
+    paper verbatim using 0-based Lean indices (e.g., N_{2m+4} with m : Nat corresponds to the
+    paper's N_{2m+2} with m >= 1; M_{2k+3} corresponds to M_{2k+1} with k >= 1; B_{t+3} of
+    dimension 3t + 7 corresponds to B_r of dimension 3r - 2 with r = t + 3 >= 3). Every
+    formalized theorem is proved 100% unconditionally on the exact complex Lie exterior DGAs,
+    bounded double complexes, and twisted Fourier mode complexes without ExternalInputs or
+    custom axioms. The classical smooth-manifold deductions in the paper that translate these
+    verified algebraic/Diophantine/cohomological theorems into smooth compact complex manifold
+    corollaries (Malcev lattice existence for rational/Gaussian-integer nilpotent Lie algebras,
+    Nomizu's de Rham theorem, Console-Fino/Rollenske's invariant Dolbeault comparison, smooth
+    Haar averaging on compact solvmanifolds as an instance of Lemma 2.1, Stelzig's universal
+    ring generator basis for U_3 and RB_*, LUV2023's classification of 8D strongly non-nilpotent
+    Lie algebras, and Stokes/Hodge-Riemann integration on compact SKT 4-folds) are classical
+    external theorems not re-formalized in Lean. In Theorem 6, RegistryChallenge.lean compares
+    Parts (1b) (SKT non-primitivity identity) and (4) (SL(6,Z) Galois obstruction) to stay
+    within the 300-line standalone challenge limit, while comparator/Challenge.lean and
+    StelzigBetti.Paper.Statements additionally formalize Parts (1a), (2A/2B), and (3).
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Independent cold verification on Lean 4.35.0 passed all gates with zero errors, zero warnings,
+    zero set_option or maxHeartbeats overrides, zero custom axioms, zero native_decide, and zero
+    sorry outside the two challenge scaffolds: cold scripts/check.sh (523 s, 3023 jobs, AUDIT.md
+    match); 19-declaration axiom probe (13 StelzigBetti + 6 StelzigBettiRegistry, strictly
+    propext, Classical.choice, Quot.sound); whole-library kernel_replay.sh 6/6 export checkers
+    (53461 records, SHA-256 f60428441e9032ab99cae3ff5bed406b408006776f32763dcc3190c872b2bd16,
+    leanchecker, leanchecker-paranoid, lean4lean 53458, nanoda 55504, con-leche 53461, con-ron
+    53461) plus standalone nanoda 0.4.32 (55504 declarations, 0 errors) = 7/7; and 7/7 sandboxed
+    lake comparator runs (RegistryChallenge vs RegistrySolution standard, external nanoda 0.4.32,
+    paranoid 53050/53053, and mutated-definition negative control exit 1; plus full 13-theorem
+    Challenge vs StelzigBetti standard, external nanoda 0.4.32, and paranoid 53208/53211).
+alignment:
+  namespace: StelzigBettiRegistry
+  statements:
+  - source: >-
+      Theorem 1: All-even n = 2m + 4 >= 4 explicit 3-step Gaussian-integer nilpotent Lie DGA
+      N_{2m+4} is integrable and satisfies b_{2m+3}^{2m+3,2m+3}(N_{2m+4}) = 1
+    lean: StelzigBettiRegistry.thm_1_refined_betti_all_even
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof in RegistrySolution.lean from Lean's three standard axioms alone.
+  - source: >-
+      Theorem 2: Beltrami-twisted 3D solvmanifold DGA X_3 integrability, quadratic-norm
+      Diophantine bound, base-Fourier dbar-acyclicity outside {(0,0),(0,+-2)}, 48-dim E_1 table,
+      d_2 = 0 on V_{0,+-2}, and rk(d_2^{0,1}) = rk(d_2^{0,2}) = 1 on V_{0,0}
+    lean: StelzigBettiRegistry.thm_2_dim3_universal_ring
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof in RegistrySolution.lean from Lean's three standard axioms alone.
+  - source: >-
+      Theorem 3: All-odd n = 2k + 3 >= 3 unimodular SL(2,Z)^{k+1} solvmanifold DGA M_{2k+3}
+      integrability, zero-sum symmetric weights, and simultaneous extremal page-(2k+2)
+      differentials d_{2k+2}^{0,2k+1} != 0 and d_{2k+2}^{0,2k+2} != 0
+    lean: StelzigBettiRegistry.thm_3_odd_extremal_all_k
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof in RegistrySolution.lean from Lean's three standard axioms alone.
+  - source: >-
+      Theorem 4: Minimum-dimension integer nilmanifolds Y_4 (n = 4, 4-step), P_5 (n = 5, 3-step),
+      and P_6 (n = 6, 3-step) with d_{n-1}^{0,n-1} != 0 and Pure-Stokes certificates on P_5, P_6
+    lean: StelzigBettiRegistry.thm_4_low_dim_nilmanifolds
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof in RegistrySolution.lean from Lean's three standard axioms alone.
+  - source: >-
+      Theorem 5: All-page ambient-dimension edge bounds d_r^{0,r-1} != 0 via integrable
+      solvmanifold DGAs S_{n(r)} and 2-step integer nilpotent DGAs B_{t+3} (dim 3r - 2)
+    lean: StelzigBettiRegistry.thm_5_all_r_edge_bounds
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof in RegistrySolution.lean from Lean's three standard axioms alone.
+  - source: >-
+      Theorem 6 (Parts 1b and 4): Exact n = 4 SKT non-primitivity differential identity and
+      SL(6,Z) complex-phase Galois obstruction for Beltrami chains (Parts 1a, 2A/2B, 3
+      additionally proved unconditionally in StelzigBetti.Paper.Statements)
+    lean: StelzigBettiRegistry.thm_6_structural_obstructions
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional proof in RegistrySolution.lean from Lean's three standard axioms alone.

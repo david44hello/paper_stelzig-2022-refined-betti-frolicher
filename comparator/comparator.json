@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "StelzigBetti",
+  "theorem_names": [
+    "StelzigBetti.lem_2_1_haar_retract",
+    "StelzigBetti.lem_2_2_pure_stokes",
+    "StelzigBetti.thm_1_refined_betti_all_even",
+    "StelzigBetti.prop_1_1_u4_lift",
+    "StelzigBetti.thm_2_dim3_universal_ring",
+    "StelzigBetti.lem_5_1_exact_support",
+    "StelzigBetti.thm_3_odd_extremal_all_k",
+    "StelzigBetti.thm_6_1_Y4",
+    "StelzigBetti.thm_6_2_P5",
+    "StelzigBetti.thm_6_3_P6",
+    "StelzigBetti.thm_4_low_dim_nilmanifolds",
+    "StelzigBetti.thm_5_all_r_edge_bounds",
+    "StelzigBetti.thm_6_structural_obstructions"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
