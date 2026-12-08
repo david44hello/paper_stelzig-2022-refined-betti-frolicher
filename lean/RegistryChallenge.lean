@@ -18,17 +18,17 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 
 /-!
-# Standalone Challenge: Stelzig's (2022) Refined Betti and 3-Fold Problems & Maximal Frölicher Non-Degeneracy
+# Standalone Challenge: Algebraic, Diophantine, Cohomological & Fourier-Mode Core of Stelzig (2022)
 
-Self-contained Mathlib-only challenge (pure term-mode, zero tactic proof blocks, zero external
-hypotheses) stating six flagship 100%-unconditional main theorems of the paper:
-- `thm_1_refined_betti_all_even` (Theorem 1 — all even `n = 2m + 4 ≥ 4` via `N_{2m+4}`)
-- `thm_2_dim3_universal_ring` (Theorem 2 — `X_3` Diophantine & base-Fourier contraction, `rk d_2^{0,1} = rk d_2^{0,2} = 1`)
-- `thm_3_odd_extremal_all_k` (Theorem 3 — all odd `n = 2k + 3 ≥ 3` via `M_{2k+3}` with both extremal arrows)
-- `thm_4_low_dim_nilmanifolds` (Theorem 4 — integer nilmanifolds `Y_4`, `P_5`, `P_6` with Pure-Stokes certificates)
-- `thm_5_all_r_edge_bounds` (Theorem 5 — all-`r` edge bounds via `S_{n(r)}` and 2-step `B_{t+3}`)
-- `thm_6_structural_obstructions` (Theorem 6 — SKT identity and `SL(6, ℤ)` Galois obstruction).
--/
+Self-contained Mathlib-only challenge (pure term-mode, zero tactic blocks, zero external hypotheses)
+stating six flagship unconditional results on explicit complex Lie exterior DGAs and Fourier-mode
+complexes (compact-manifold & universal-ring deductions via external theorems lie outside Lean; see `formalization.yaml`):
+- `thm_1_refined_betti_all_even` (Theorem 1 — even `n = 2m + 4 ≥ 4` exterior DGAs `N_{2m+4}`)
+- `thm_2_dim3_universal_ring` (Theorem 2 — `X_3` DGA, Diophantine bound & Fourier-mode `E_1`/`d_2` ranks)
+- `thm_3_odd_extremal_all_k` (Theorem 3 — odd `n = 2k + 3 ≥ 3` exterior DGAs `M_{2k+3}` & twisted modes)
+- `thm_4_low_dim_nilmanifolds` (Theorem 4 — Gaussian-integer nilpotent exterior DGAs `Y_4`, `P_5`, `P_6` & Pure-Stokes certificates)
+- `thm_5_all_r_edge_bounds` (Theorem 5 — all-`r` exterior DGAs `S_{n(r)}` & 2-step `B_{t+3}`)
+- `thm_6_structural_obstructions` (Theorem 6, Parts (1b) & (4) only — 4D DGA SKT identity under exactness/anti-reality hypotheses & `SL(6, ℤ)` `det = 1` Galois obstruction for `u > 1`, `|α| = 1`, nonzero zero-sum exponents; Parts (1a), (2A/2B), (3) live in `StelzigBetti.Paper.Statements`). -/
 
 @[expose] public section
 
@@ -240,7 +240,7 @@ noncomputable def beltramiChainPoly (u : ℝ) (α : ℂ) (a₁ a₂ a₃ : ℤ) 
   (Polynomial.X - Polynomial.C (((u : ℂ) ^ a₂) * α)) * (Polynomial.X - Polynomial.C (((u : ℂ) ^ a₂) * α⁻¹)) *
   (Polynomial.X - Polynomial.C (((u : ℂ) ^ a₃) * α)) * (Polynomial.X - Polynomial.C (((u : ℂ) ^ a₃) * α⁻¹))
 
-/-! ### Part 3: Six Flagship 100%-Unconditional Main Theorems -/
+/-! ### Part 3: Six Flagship Unconditional DGA and Fourier-Mode Theorems -/
 
 theorem thm_1_refined_betti_all_even (m : ℕ) :
     IsIntegrableDGA (dGenN m) ∧ HasGaussianIntStruct (dGenN m) ∧

@@ -6,7 +6,7 @@ Machine-checked Lean `v4.35.0` formalization of the algebraic, Diophantine, and 
 
 ## Scope & Unconditionality
 
-- **13 / 13 numbered paper results proved unconditionally** (`Lemmas 2.1, 2.2, 5.1`, `Proposition 1.1`, `Theorems 1–6` and `6.1–6.3`), with **zero** custom assumptions (only Lean's standard three foundational principles `[propext, Classical.choice, Quot.sound]`), **zero** `sorry`, **zero** `native_decide`, **zero** `maxHeartbeats` overrides (default 200k everywhere), and **zero** compiler warnings.
+- **Algebraic, Diophantine, cohomological, and Fourier-mode core of all 13 / 13 numbered paper results proved unconditionally** (`Lemmas 2.1, 2.2, 5.1`, `Proposition 1.1`, `Theorems 1–6` and `6.1–6.3`; standalone `RegistryChallenge.lean` compares six flagship DGA and Fourier-mode theorems including Theorem 6 Parts (1b) and (4), with Parts (1a), (2A/2B), and (3) in `StelzigBetti.Paper.Statements`), with **zero** custom assumptions (only Lean's standard three foundational principles `[propext, Classical.choice, Quot.sound]`), **zero** `sorry`, **zero** `native_decide`, **zero** `maxHeartbeats` overrides (default 200k everywhere), and **zero** compiler warnings.
 - **Standalone 6-theorem registry pair:** [`RegistryChallenge.lean`](RegistryChallenge.lean) (Mathlib-only, pure term-mode, zero library imports) matched verbatim by [`RegistrySolution.lean`](RegistrySolution.lean).
 - **Full 13-theorem comparator pair:** [`../comparator/Challenge.lean`](../comparator/Challenge.lean) matched verbatim by [`StelzigBetti.lean`](StelzigBetti.lean) / [`StelzigBetti/Paper/Statements.lean`](StelzigBetti/Paper/Statements.lean).
 

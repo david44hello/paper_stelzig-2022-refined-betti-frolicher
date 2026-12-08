@@ -1,7 +1,7 @@
 # Stelzig's (2022) refined Betti and 3-fold problems are solved, and Frölicher non-degeneracy reaches $n-1$
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** 2.01 (Lean 4 formalization branch; preprint `v1.00`: December 7, 2026)  
+**Version:** 2.03 (Lean 4 formalization branch; preprint `v1.00`: December 7, 2026)  
 **Preprint:** Zenodo Concept DOI [`10.5281/zenodo.24952303`](https://doi.org/10.5281/zenodo.24952303) (`v1.00`: [`10.5281/zenodo.24952304`](https://doi.org/10.5281/zenodo.24952304)), Hexagon `2612.00720`  
 **MSC 2020:** 32Q55, 53C56, 22E25, 17B30
 
@@ -13,7 +13,7 @@ First, in every even complex dimension $n = 2m+2 \ge 4$, we construct an explici
 
 ## Lean 4 Formalization
 
-This branch contains the complete, unconditional Lean `v4.35.0` / Mathlib formalization (`StelzigBetti`) of all 13 numbered results in the paper (`Lemmas 2.1, 2.2, 5.1`, `Proposition 1.1`, `Theorems 1–6` and `6.1–6.3`), verified with zero `sorry`, zero custom assumptions (standard `[propext, Classical.choice, Quot.sound]` only), zero `native_decide`, zero `maxHeartbeats` overrides, and zero compiler warnings.
+This branch contains the unconditional Lean `v4.35.0` / Mathlib formalization (`StelzigBetti`) of the algebraic, Diophantine, cohomological, and Fourier-mode core of all 13 numbered results in the paper (`Lemmas 2.1, 2.2, 5.1`, `Proposition 1.1`, `Theorems 1–6` and `6.1–6.3`; the paper's compact-manifold and universal-ring deductions via classical external geometric theorems lie outside Lean, as documented in [`lean/formalization.yaml`](lean/formalization.yaml)), verified with zero `sorry`, zero custom assumptions (standard `[propext, Classical.choice, Quot.sound]` only), zero `native_decide`, zero `maxHeartbeats` overrides, and zero compiler warnings. The standalone Comparator target [`lean/RegistryChallenge.lean`](lean/RegistryChallenge.lean) compares six flagship exterior-DGA and Fourier-mode theorems (including Parts (1b) and (4) of Theorem 6; Parts (1a), (2A/2B), and (3) live in `StelzigBetti.Paper.Statements`).
 
 - [`lean/`](lean/) — Complete Lean 4 library (`StelzigBetti`), standalone 6-theorem Mathlib-only registry pair (`RegistryChallenge.lean` / `RegistrySolution.lean`), verification scripts (`scripts/check.sh`, `scripts/audit.py`, `scripts/kernel_replay.sh`), [`lean/README.md`](lean/README.md), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), [`lean/AUDIT_NOTES.md`](lean/AUDIT_NOTES.md), [`lean/AUDIT.md`](lean/AUDIT.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), and [`lean/formalization.yaml`](lean/formalization.yaml).
 - [`comparator/`](comparator/) — Full 13-theorem comparator challenge package (`Challenge.lean`, `comparator.json`, `lakefile.toml`, `README.md`).
