@@ -4,46 +4,69 @@ project:
     Unconditional Algebraic, Diophantine, and Cohomological Core of Stelzig's (2022) Refined
     Betti and 3-Fold Problems and Maximal Frolicher Non-Degeneracy
   description: >-
-    A Lean 4.35.0 formalization of all 13 numbered results of "Stelzig's (2022) refined Betti
-    and 3-fold problems are solved, and Frolicher non-degeneracy reaches n-1" (Dave Goel,
-    v1.00, 24 pp.), resolving Stelzig's refined Betti problem in every even dimension, the
-    3-fold universal ring and Chern-Hirzebruch-Riemann-Roch conjecture, and the exact maximal
-    Frolicher non-degeneracy ceiling r(n) = n - 1 in all odd dimensions and all dimensions up
-    to six. The standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 295
-    lines, pure term-mode, zero external hypotheses) compares six flagship 100%-unconditional
-    theorems proved in lean/StelzigBetti/ and lean/RegistrySolution.lean from Lean's three
-    standard axioms (propext, Classical.choice, Quot.sound) alone, with zero custom Lean axioms,
-    zero native_decide, and zero proof holes:
+    A Lean 4.35.0 formalization of the algebraic, Diophantine, and cohomological results on
+    explicit complex Lie exterior DGAs and finite Fourier-mode complexes underlying all 13
+    numbered results of "Stelzig's (2022) refined Betti and 3-fold problems are solved, and
+    Frolicher non-degeneracy reaches n-1" (Dave Goel, v1.00, 24 pp.). In the paper, these
+    verified DGA and mode-complex results are combined with classical external geometric
+    theorems (Malcev lattice existence, Nomizu and Console-Fino/Rollenske invariant-cohomology
+    comparisons, Haar averaging, Stelzig's universal-ring basis reduction, LUV2023's 8D
+    classification, and compact SKT integration, all outside the Lean development) to deduce
+    compact-complex-manifold resolutions of Stelzig's refined Betti problem in even dimensions,
+    the 3-fold universal-ring and Chern-Hirzebruch-Riemann-Roch conjecture, and the maximal
+    Frolicher non-degeneracy ceiling r(n) = n - 1 in odd dimensions and dimensions up to six.
+    The standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 295 lines, pure
+    term-mode, zero external hypotheses) compares six flagship 100%-unconditional theorems
+    proved in lean/StelzigBetti/ and lean/RegistrySolution.lean from Lean's three standard
+    axioms (propext, Classical.choice, Quot.sound) alone, with zero custom Lean axioms, zero
+    native_decide, and zero proof holes:
     (1) Theorem 1 (thm_1_refined_betti_all_even): for every m : Nat (even complex dimension
-    n = 2m + 4 >= 4), the explicit 3-step Gaussian-integer nilpotent Lie exterior DGA N_{2m+4}
-    is integrable and has exact corner refined Betti number b_{2m+3}^{2m+3,2m+3} = 1;
-    (2) Theorem 2 (thm_2_dim3_universal_ring): for the 3-dimensional Beltrami-twisted
-    solvmanifold DGA X_3, integrability, the quadratic-norm Diophantine bound
-    |k_1 + k_2 (sqrt(5)-1)/2| >= 1 / (|k_1| + 2|k_2|), exact dbar-acyclicity of every
-    base-Fourier mode complex outside {(0,0), (0,2), (0,-2)}, exact 48-dimensional E_1 table
-    on V_{0,0} + V_{0,2} + V_{0,-2}, d_2 = 0 on V_{0,+-2}, and exact rank 1 for both extremal
-    arrows d_2^{0,1} and d_2^{0,2} on V_{0,0};
+    n = 2m + 4 >= 4), the explicit 3-step Gaussian-integer nilpotent complex Lie exterior DGA
+    N_{2m+4} is integrable and has exact corner refined Betti dimension
+    b_{2m+3}^{2m+3,2m+3}(N_{2m+4}) = 1;
+    (2) Theorem 2 (thm_2_dim3_universal_ring): for the 3-dimensional complex Lie exterior DGA
+    X_3 and its twisted Fourier-mode differentials x3ModeDiff(a, b), integrability of X_3, the
+    quadratic-norm Diophantine bound |k_1 + k_2 (sqrt(5)-1)/2| >= 1 / (|k_1| + 2|k_2|) for all
+    nonzero integer pairs (k_1, k_2) != (0, 0), exact dbar-acyclicity (E_1^{p,q} = 0 for all
+    p, q in Fin 4) of x3ModeDiff(a, b) for every integer pair (a, b) outside
+    {(0,0), (0,2), (0,-2)}, exact E_1 dimension sums matching the 48-dimensional table
+    dimE1TableX3 across V_{0,0} + V_{0,2} + V_{0,-2}, d_2 = 0 (rank 0 for all p in Fin 2 and
+    q in {1, 2, 3}) on V_{0,2} and V_{0,-2}, and exact rank 1 for both extremal arrows
+    d_2^{0,1} and d_2^{0,2} on V_{0,0};
     (3) Theorem 3 (thm_3_odd_extremal_all_k): for every k : Nat (odd complex dimension
-    n = 2k + 3 >= 3), the unimodular SL(2,Z)^{k+1} solvmanifold DGA M_{2k+3} is integrable with
-    zero-sum weights and realizes both extremal page-(n-1) differentials d_{2k+2}^{0,2k+1} != 0
-    and d_{2k+2}^{0,2k+2} != 0 simultaneously on its twisted mode complex;
-    (4) Theorem 4 (thm_4_low_dim_nilmanifolds): the explicit minimum-dimension integer
-    nilpotent Lie DGAs Y_4 (n = 4, 4-step), P_5 (n = 5, 3-step), and P_6 (n = 6, 3-step) are
-    integrable with d_{n-1}^{0,n-1} != 0, witnessed on P_5 and P_6 by explicit Pure-Stokes dual
-    certificates (Appendix A);
-    (5) Theorem 5 (thm_5_all_r_edge_bounds): uniform all-page edge bounds d_r^{0,r-1} != 0 via
-    integrable solvmanifold DGAs S_{n(r)} (dimension 2r - 1 for even r, 2r + 1 for odd r) and
-    2-step integer nilpotent DGAs B_{t+3} (dimension 3r - 2 for all r = t + 3 >= 3); and
-    (6) Theorem 6 (thm_6_structural_obstructions): the exact n = 4 SKT non-primitivity identity
-    Omega ^ conj(Omega) - beta ^ conj(beta) = -del dbar (gamma_{2,0} ^ gamma_{0,2}) and the
-    SL(6,Z) complex-phase Galois obstruction ruling out Beltrami-chain matrices over Z.
+    n = 2k + 3 >= 3), the explicit complex Lie exterior DGA M_{2k+3} has zero-sum symmetric
+    integer weights (sum_{j=0}^{2k+1} oddWeightR(k, j) = 0), nonzero final weight
+    oddBeta(k, 2k+1) != 0, is integrable, and its twisted mode differential mOddModeDiff(k)
+    realizes both extremal page-(2k+2) Frolicher nonvanishing conditions
+    d_{2k+2}^{0,2k+1} != 0 and d_{2k+2}^{0,2k+2} != 0 simultaneously;
+    (4) Theorem 4 (thm_4_low_dim_nilmanifolds): the explicit Gaussian-integer nilpotent complex
+    Lie exterior DGAs Y_4 (n = 4, 4-step), P_5 (n = 5, 3-step), and P_6 (n = 6, 3-step) are
+    integrable with Frolicher nonvanishing d_{n-1}^{0,n-1} != 0, witnessed on P_5 and P_6 by
+    explicit Pure-Stokes dual certificates (beta, psi) (Appendix A);
+    (5) Theorem 5 (thm_5_all_r_edge_bounds): uniform all-page Frolicher edge nonvanishing
+    d_r^{0,r-1} != 0 via integrable complex Lie exterior DGAs S_{n(r)} (dimension 2r - 1 for
+    even r >= 2, 2r + 1 for odd r >= 3, indexed by k = r - 2 : Nat) and 2-step Gaussian-integer
+    nilpotent complex Lie exterior DGAs B_{t+3} (dimension 3r - 2 for all r = t + 3 >= 3,
+    t : Nat); and
+    (6) Theorem 6 (thm_6_structural_obstructions): two structural obstruction results:
+    (a) for any integrable 4-dimensional complex Lie exterior DGA, any closed (3,0)-form Omega
+    (d Omega = 0), and any degree-two primitive gamma = gamma_{2,0} + gamma_{1,1} + gamma_{0,2}
+    with anti-real (1,1)-component gamma_{1,1} (conj(gamma_{1,1}) = -gamma_{1,1}),
+    gamma_{0,2} = -conj(gamma_{2,0}), and d gamma = Omega - conj(Omega), setting
+    beta = del(gamma_{1,1}) yields the exact SKT non-primitivity identity
+    Omega ^ conj(Omega) - beta ^ conj(beta) = -del dbar (gamma_{2,0} ^ gamma_{0,2}); and
+    (b) no 6x6 integer matrix A_1 with det(A_1) = 1 has complex characteristic polynomial equal
+    to the degree-6 Beltrami-chain polynomial with roots u^{a_i} alpha and u^{a_i} alpha^{-1}
+    for i = 1, 2, 3, where u > 1 is real, |alpha| = 1, and a_1, a_2, a_3 in Z are nonzero
+    integers with a_1 + a_2 + a_3 = 0.
     The companion 13-declaration library (StelzigBetti.Paper.Statements and comparator/)
     further proves Lemma 2.1 (bounded double-complex retraction lifting), Lemma 2.2 (abstract
     Pure-Stokes dual certificate lemma), Proposition 1.1 (exact 256-dimensional E_1, d_1-rank,
     and Betti tables for N_4 and K_4 with b_3^{3,3}(N_4) = 1 and b_3^{3,3}(K_4) = 0),
     Lemma 5.1 (exact (0, 2k+1)-support lemma on M_{2k+3}), Theorems 6.1-6.3 individually, and
-    the remaining three obstructions of Theorem 6 (product vanishing, 2-step 8D coframe types A
-    and B, and 8D LUV2023 Families I and II), all 100% unconditionally without ExternalInputs.
+    the remaining three algebraic obstructions of Theorem 6 (product vanishing, 2-step 8D
+    coframe types A and B, and 8D LUV2023 Families I and II), all 100% unconditionally without
+    ExternalInputs.
   authors:
   - Dave Goel
   license: Apache-2.0
@@ -70,9 +93,10 @@ sources:
   note: >-
     Concept Zenodo DOI (v1.00 DOI 10.5281/zenodo.24952304; Hexagon 2612.00720; source
     repository https://github.com/david44hello/paper_stelzig-2022-refined-betti-frolicher).
-    All 13 numbered results are formalized in lean/StelzigBetti/Paper/Statements.lean, and six
-    flagship 100%-unconditional theorems (Theorems 1-6) are compared via
-    lean/RegistryChallenge.lean and lean/RegistrySolution.lean.
+    The algebraic, Diophantine, and cohomological core of all 13 numbered results is formalized
+    in lean/StelzigBetti/Paper/Statements.lean, and six flagship 100%-unconditional DGA and
+    mode-complex theorems (Theorems 1-6) are compared via lean/RegistryChallenge.lean and
+    lean/RegistrySolution.lean.
 - title: "On linear combinations of cohomological invariants of compact complex manifolds"
   authors:
   - Jonas Stelzig
@@ -255,46 +279,57 @@ alignment:
   namespace: StelzigBettiRegistry
   statements:
   - source: >-
-      Theorem 1: All-even n = 2m + 4 >= 4 explicit 3-step Gaussian-integer nilpotent Lie DGA
-      N_{2m+4} is integrable and satisfies b_{2m+3}^{2m+3,2m+3}(N_{2m+4}) = 1
+      Theorem 1: All-even n = 2m + 4 >= 4 explicit 3-step Gaussian-integer nilpotent complex
+      Lie exterior DGA N_{2m+4} is integrable and satisfies corner refined Betti dimension
+      b_{2m+3}^{2m+3,2m+3}(N_{2m+4}) = 1
     lean: StelzigBettiRegistry.thm_1_refined_betti_all_even
     module: RegistryChallenge
     status: proved
     note: Unconditional proof in RegistrySolution.lean from Lean's three standard axioms alone.
   - source: >-
-      Theorem 2: Beltrami-twisted 3D solvmanifold DGA X_3 integrability, quadratic-norm
-      Diophantine bound, base-Fourier dbar-acyclicity outside {(0,0),(0,+-2)}, 48-dim E_1 table,
-      d_2 = 0 on V_{0,+-2}, and rk(d_2^{0,1}) = rk(d_2^{0,2}) = 1 on V_{0,0}
+      Theorem 2: 3D complex Lie exterior DGA X_3 integrability, quadratic-norm Diophantine
+      bound for all (k_1, k_2) in Z^2 \ {(0,0)}, base-Fourier dbar-acyclicity of x3ModeDiff(a,b)
+      outside {(0,0),(0,+-2)}, 48-dim E_1 table across V_{0,0}+V_{0,2}+V_{0,-2}, d_2 = 0 on
+      V_{0,+-2} (all p in Fin 2, q in {1,2,3}), and rk(d_2^{0,1}) = rk(d_2^{0,2}) = 1 on V_{0,0}
     lean: StelzigBettiRegistry.thm_2_dim3_universal_ring
     module: RegistryChallenge
     status: proved
     note: Unconditional proof in RegistrySolution.lean from Lean's three standard axioms alone.
   - source: >-
-      Theorem 3: All-odd n = 2k + 3 >= 3 unimodular SL(2,Z)^{k+1} solvmanifold DGA M_{2k+3}
-      integrability, zero-sum symmetric weights, and simultaneous extremal page-(2k+2)
-      differentials d_{2k+2}^{0,2k+1} != 0 and d_{2k+2}^{0,2k+2} != 0
+      Theorem 3: All-odd n = 2k + 3 >= 3 explicit complex Lie exterior DGA M_{2k+3} zero-sum
+      symmetric integer weights, nonzero final weight oddBeta(k, 2k+1) != 0, integrability,
+      and simultaneous extremal page-(2k+2) Frolicher nonvanishing d_{2k+2}^{0,2k+1} != 0 and
+      d_{2k+2}^{0,2k+2} != 0 on twisted mode differential mOddModeDiff(k)
     lean: StelzigBettiRegistry.thm_3_odd_extremal_all_k
     module: RegistryChallenge
     status: proved
     note: Unconditional proof in RegistrySolution.lean from Lean's three standard axioms alone.
   - source: >-
-      Theorem 4: Minimum-dimension integer nilmanifolds Y_4 (n = 4, 4-step), P_5 (n = 5, 3-step),
-      and P_6 (n = 6, 3-step) with d_{n-1}^{0,n-1} != 0 and Pure-Stokes certificates on P_5, P_6
+      Theorem 4: Explicit Gaussian-integer nilpotent complex Lie exterior DGAs Y_4 (n = 4,
+      4-step), P_5 (n = 5, 3-step), and P_6 (n = 6, 3-step) are integrable with Frolicher
+      nonvanishing d_{n-1}^{0,n-1} != 0 and Pure-Stokes dual certificates on P_5, P_6
     lean: StelzigBettiRegistry.thm_4_low_dim_nilmanifolds
     module: RegistryChallenge
     status: proved
     note: Unconditional proof in RegistrySolution.lean from Lean's three standard axioms alone.
   - source: >-
-      Theorem 5: All-page ambient-dimension edge bounds d_r^{0,r-1} != 0 via integrable
-      solvmanifold DGAs S_{n(r)} and 2-step integer nilpotent DGAs B_{t+3} (dim 3r - 2)
+      Theorem 5: All-page Frolicher edge nonvanishing d_r^{0,r-1} != 0 via integrable complex
+      Lie exterior DGAs S_{n(r)} (dim 2r - 1 even r >= 2, 2r + 1 odd r >= 3) and 2-step
+      Gaussian-integer nilpotent complex Lie exterior DGAs B_{t+3} (dim 3r - 2, r = t + 3 >= 3)
     lean: StelzigBettiRegistry.thm_5_all_r_edge_bounds
     module: RegistryChallenge
     status: proved
     note: Unconditional proof in RegistrySolution.lean from Lean's three standard axioms alone.
   - source: >-
-      Theorem 6 (Parts 1b and 4): Exact n = 4 SKT non-primitivity differential identity and
-      SL(6,Z) complex-phase Galois obstruction for Beltrami chains (Parts 1a, 2A/2B, 3
-      additionally proved unconditionally in StelzigBetti.Paper.Statements)
+      Theorem 6 (Parts 1b and 4): (a) For any integrable 4D complex Lie exterior DGA, closed
+      (3,0)-form Omega (d Omega = 0), and degree-two primitive gamma = gamma_{2,0} + gamma_{1,1}
+      + gamma_{0,2} with anti-real gamma_{1,1} (conj(gamma_{1,1}) = -gamma_{1,1}),
+      gamma_{0,2} = -conj(gamma_{2,0}), d gamma = Omega - conj(Omega), and beta = del(gamma_{1,1}),
+      the exact SKT identity Omega ^ conj(Omega) - beta ^ conj(beta) =
+      -del dbar (gamma_{2,0} ^ gamma_{0,2}); (b) no 6x6 integer matrix A_1 with det(A_1) = 1 has
+      complex characteristic polynomial with roots u^{a_i} alpha and u^{a_i} alpha^{-1}
+      (i = 1, 2, 3) for real u > 1, |alpha| = 1, and nonzero integers a_1, a_2, a_3 summing to 0
+      (Parts 1a, 2A/2B, 3 additionally proved unconditionally in StelzigBetti.Paper.Statements)
     lean: StelzigBettiRegistry.thm_6_structural_obstructions
     module: RegistryChallenge
     status: proved

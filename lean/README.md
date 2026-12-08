@@ -1,6 +1,6 @@
 # `StelzigBetti` — Lean 4 Formalization
 
-Machine-checked Lean `v4.35.0` formalization of all 13 numbered results in:
+Machine-checked Lean `v4.35.0` formalization of the algebraic, Diophantine, and cohomological core of all 13 numbered results in:
 
 > **Stelzig's (2022) refined Betti and 3-fold problems are solved, and Frölicher non-degeneracy reaches $n - 1$** (`v1.00`, Zenodo `10.5281/zenodo.24952303`, Hexagon `2612.00720`).
 
