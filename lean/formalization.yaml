@@ -7,16 +7,21 @@ project:
     A Lean 4.35.0 formalization of the algebraic, Diophantine, and cohomological results on
     explicit complex Lie exterior DGAs and finite Fourier-mode complexes underlying all 13
     numbered results of "Stelzig's (2022) refined Betti and 3-fold problems are solved, and
-    Frolicher non-degeneracy reaches n-1" (Dave Goel, v1.00, 24 pp.). In the paper, these
-    verified DGA and mode-complex results are combined with classical external geometric
-    theorems (Malcev lattice existence, Nomizu and Console-Fino/Rollenske invariant-cohomology
-    comparisons, Haar averaging, Stelzig's universal-ring basis reduction, LUV2023's 8D
-    classification, and compact SKT integration, all outside the Lean development) to deduce
-    compact-complex-manifold resolutions of Stelzig's refined Betti problem in even complex
-    dimensions n >= 4, the 3-fold universal-ring and Chern-Hirzebruch-Riemann-Roch conjecture,
-    and the maximal Frolicher non-degeneracy ceiling r(n) = n - 1 for odd complex dimensions
-    n >= 3 and for 3 <= n <= 6 (while the compared Lean theorems establish strictly the
-    algebraic DGA and Fourier-mode results below, not those external geometric deductions).
+    Frolicher non-degeneracy reaches n-1" (Dave Goel, v1.00, 24 pp.). In the paper, passing
+    from these verified DGA and Fourier-mode results to the compact-complex-manifold
+    resolutions of Stelzig's refined Betti problem in even complex dimensions n >= 4, the
+    3-fold universal-ring and Chern-Hirzebruch-Riemann-Roch conjecture, and the maximal
+    Frolicher non-degeneracy ceiling r(n) = n - 1 for odd complex dimensions n >= 3 and for
+    3 <= n <= 6 relies on two separate ingredients outside Lean: (i) on the threefold X_3, an
+    analytic Fourier-assembly step constructing mode contractions with sufficient bounds to
+    assemble them on rapidly decreasing Fourier coefficients of the full smooth Dolbeault
+    complex (beyond the verified per-mode acyclicity and Diophantine lower bound); and (ii)
+    classical external geometric comparison and structure theorems (Malcev lattice existence,
+    Nomizu and Console-Fino/Rollenske invariant-cohomology comparisons, Haar averaging,
+    Stelzig's universal-ring basis reduction, LUV2023's 8D classification, and compact SKT
+    integration). The compared Lean theorems establish strictly the algebraic DGA, Diophantine,
+    and individual Fourier-mode results below, not that analytic assembly step or those
+    external geometric deductions.
     The standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 295 lines, pure
     term-mode, zero external hypotheses) compares six flagship 100%-unconditional theorems
     proved in lean/StelzigBetti/ and lean/RegistrySolution.lean from Lean's three standard
@@ -218,11 +223,13 @@ status:
     StelzigBettiRegistry depend strictly on Lean's three standard axioms (propext,
     Classical.choice, Quot.sound) with zero custom Lean axioms, zero ExternalInputs, zero
     native_decide, and zero proof holes in lean/StelzigBetti/ or lean/RegistrySolution.lean.
-    The classical smooth-manifold geometric bridges (Malcev lattice existence, Nomizu and
+    Two parts of the paper's argument lie outside the formalized algebraic-DGA and per-mode
+    scope and are documented explicitly in fidelity.divergences: (i) the analytic step on X_3
+    constructing mode contractions with sufficient bounds to assemble them on rapidly
+    decreasing Fourier coefficients to compute the full smooth Dolbeault complex; and (ii) the
+    classical smooth-manifold geometric bridges (Malcev lattice existence, Nomizu and
     Console-Fino/Rollenske smooth-to-invariant cohomology isomorphisms, Stelzig's universal
-    ring basis reduction, LUV2023's classification completeness, and compact SKT integration)
-    are outside the formalized algebraic-DGA scope and are documented explicitly in
-    fidelity.divergences.
+    ring basis reduction, LUV2023's classification completeness, and compact SKT integration).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -252,14 +259,19 @@ fidelity:
     dimension 3t + 7 corresponds to B_r of dimension 3r - 2 with r = t + 3 >= 3). Every
     formalized theorem is proved 100% unconditionally on the exact complex Lie exterior DGAs,
     bounded double complexes, and twisted Fourier mode complexes without ExternalInputs or
-    custom axioms. The classical smooth-manifold deductions in the paper that translate these
-    verified algebraic/Diophantine/cohomological theorems into smooth compact complex manifold
-    corollaries (Malcev lattice existence for rational/Gaussian-integer nilpotent Lie algebras,
-    Nomizu's de Rham theorem, Console-Fino/Rollenske's invariant Dolbeault comparison, smooth
-    Haar averaging on compact solvmanifolds as an instance of Lemma 2.1, Stelzig's universal
-    ring generator basis for U_3 and RB_*, LUV2023's classification of 8D strongly non-nilpotent
-    Lie algebras, and Stokes/Hodge-Riemann integration on compact SKT 4-folds) are classical
-    external theorems not re-formalized in Lean. In Theorem 6, RegistryChallenge.lean compares
+    custom axioms. Two distinct steps in the paper's smooth-manifold deductions lie outside
+    Lean. First, for Theorem 2 on X_3, Lean proves exact dbar-acyclicity for each individual
+    nonexceptional Fourier mode and the quadratic-norm Diophantine lower bound, whereas
+    constructing mode contractions with sufficient bounds to assemble them on rapidly
+    decreasing Fourier coefficients to compute the full smooth Dolbeault complex is part of
+    the paper's analytic argument outside Lean. Second, the classical smooth-manifold geometric
+    theorems translating the verified algebraic/cohomological results into compact complex
+    manifold corollaries (Malcev lattice existence for rational/Gaussian-integer nilpotent Lie
+    algebras, Nomizu's de Rham theorem, Console-Fino/Rollenske's invariant Dolbeault
+    comparison, smooth Haar averaging on compact solvmanifolds as an instance of Lemma 2.1,
+    Stelzig's universal ring generator basis for U_3 and RB_*, LUV2023's classification of 8D
+    strongly non-nilpotent Lie algebras, and Stokes/Hodge-Riemann integration on compact SKT
+    4-folds) are external geometric theorems not re-formalized in Lean. In Theorem 6, RegistryChallenge.lean compares
     Parts (1b) (SKT non-primitivity identity) and (4) (SL(6,Z) Galois obstruction) to stay
     within the 300-line standalone challenge limit, while comparator/Challenge.lean and
     StelzigBetti.Paper.Statements additionally formalize Parts (1a), (2A/2B), and (3).
